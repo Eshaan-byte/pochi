@@ -20,6 +20,7 @@ import { createStore } from "./livekit/store";
 import { OutputRenderer } from "./output-renderer";
 import { TaskRunner } from "./task-runner";
 import { waitUntil } from "./wait-until";
+import { mcpCommand } from "./commands/mcp";
 
 const logger = getLogger("Pochi");
 logger.debug(`pochi v${packageJson.version}`);
@@ -112,6 +113,8 @@ const program = new Command()
 
     await store.shutdown();
   });
+
+program.addCommand(mcpCommand);
 
 const otherOptionsGroup = "Others:";
 program
